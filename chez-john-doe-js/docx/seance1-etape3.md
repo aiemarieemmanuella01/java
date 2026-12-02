@@ -1,21 +1,11 @@
-1.
-Ma prevision: Chew John Doe
-Pourquoi: afficher() accède a la constante restaurant declarée dans le même bloc
-juste: oui
 
-2
-Erreur
-la variable total a une portée locale à la fonction calculer() et n'est pas accessible dehors
-oui
-
-3
-Abidjan
-afficherville()lit la variable ville de l'endroit ou elle a été definie
-oui
-
-4.Erreur avec message
-une variable declaree avec const dans le bloc if a une portee limitée à ce bloc et n'existe pas a l'exterieur
-
-| N° | Prévision | Juste ? |
-| :--- | :--- | :--- |
-| 1 | Chez John Doe | Oui |
+| N° | Ma prévision | Pourquoi | Juste ? |
+|----|--------------|----------|---------|
+| 1 | Chez John Doe | `afficher()` accède à la constante `restaurant` déclarée dans le même bloc | ✅ Oui |
+| 2 | Erreur | La variable `total` a une portée locale à la fonction `calculer()` et n'est pas accessible en dehors | ✅ Oui |
+| 3 | Abidjan | `afficherVille()` lit la variable `ville` de l'endroit où elle a été définie | ✅ Oui |
+| 4 | Erreur avec message | Une variable déclarée avec `const` dans le bloc `if` a une portée limitée à ce bloc et n'existe pas à l'extérieur |  |
+| 5 |  |  |  |
+| 6 |  |  |  |
+| 7 |  |  |  |
+| 8 |  |  |  |
