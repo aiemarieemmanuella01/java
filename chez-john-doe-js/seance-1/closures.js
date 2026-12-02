@@ -5,16 +5,33 @@ import { plats } from "../donnees/menu.js";
 import { verifier, bilan } from "../outils/verifier.js";
 
 // ---------- Étape 1 : le générateur de numéros ----------
-// Renvoie une fonction qui renvoie depart + 1, puis depart + 2, etc.
 function creerGenerateurDeNumeros(depart) {
-  // À compléter
+  let courant = depart;
+  return () => {
+    courant += 1;
+    return courant;
+  };
 }
 
+// Question 1 : le premier générateur n'est PAS modifié.
+const genA = creerGenerateurDeNumeros(100);
+const genB = creerGenerateurDeNumeros(500);
+console.log(genA()); // 101
+console.log(genB()); // 501
+console.log(genA()); // 102
+// Pourquoi : chaque appel de creerGenerateurDeNumeros crée sa propre
+// variable `courant`, cachée dans sa propre closure.
+
+
 // ---------- Étape 2 : la fabrique de remises ----------
-// Renvoie une fonction (prix) => prix remisé, arrondi à l'entier (Math.round)
 function creerRemise(pourcentage) {
-  // À compléter
+  return (prix) => Math.round(prix * (1 - pourcentage / 100));
 }
+
+const remise15 = creerRemise(15);
+const prixRemises = plats.map((p) => remise15(p.prix));
+console.log(prixRemises);
+
 
 // ---------- Étape 3 : le panier aux données privées ----------
 // Renvoie un objet { ajouter, retirer, total, contenu } (voir le tableau du support)
