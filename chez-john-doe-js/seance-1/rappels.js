@@ -54,12 +54,18 @@ function nombreParCategorie(liste) {
 
 // 8. Une COPIE de la liste, triée selon critere (du plus petit au plus grand)
 function trierPar(liste, critere) {
-  return null;
+  return [...liste].sort((a, b) => critere(a) - critere(b));
 }
 
 // 9. Le nombre d'éléments pour lesquels condition renvoie true (avec for…of, sans filter)
 function compterSi(liste, condition) {
-  return null;
+  let compteur = 0;
+  for (const element of liste) {
+    if (condition(element)) {
+      compteur++;
+    }
+  }
+  return compteur;
 }
 
 // ---------- Vérifications : ne pas modifier ----------
